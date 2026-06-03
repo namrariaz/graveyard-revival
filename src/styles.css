@@ -1,0 +1,108 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --font-display: "Fraunces", ui-serif, Georgia, serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+}
+
+:root {
+  --radius: 0.75rem;
+  /* Dusk sanctuary palette */
+  --background: oklch(0.16 0.005 60);     /* near stone-950 */
+  --foreground: oklch(0.88 0.01 70);      /* stone-200/300 */
+  --surface: oklch(0.20 0.006 60);        /* stone-900 */
+  --surface-2: oklch(0.24 0.008 60);      /* stone-800 */
+
+  --card: oklch(0.20 0.006 60);
+  --card-foreground: oklch(0.92 0.01 70);
+  --popover: oklch(0.20 0.006 60);
+  --popover-foreground: oklch(0.92 0.01 70);
+
+  --primary: oklch(0.92 0.09 90);         /* amber-200 candlelight */
+  --primary-foreground: oklch(0.20 0.01 60);
+
+  --secondary: oklch(0.26 0.008 60);
+  --secondary-foreground: oklch(0.92 0.01 70);
+
+  --muted: oklch(0.24 0.006 60);
+  --muted-foreground: oklch(0.62 0.01 70); /* stone-500 */
+
+  --accent: oklch(0.92 0.09 90);
+  --accent-foreground: oklch(0.20 0.01 60);
+
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: oklch(0.98 0.01 70);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.92 0.09 90 / 40%);
+}
+
+.dark {
+  /* Site is dark-by-default; mirror :root */
+  --background: oklch(0.16 0.005 60);
+  --foreground: oklch(0.88 0.01 70);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: color-mix(in oklab, var(--color-primary) 25%, transparent);
+    color: var(--color-primary);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50%      { opacity: 1;    transform: scale(1.05); }
+}
+
+@utility candle-glow {
+  background: radial-gradient(circle, color-mix(in oklab, var(--color-primary) 10%, transparent) 0%, transparent 70%);
+  animation: flicker 4s ease-in-out infinite;
+}
